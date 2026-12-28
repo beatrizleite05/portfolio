@@ -44,7 +44,7 @@ export function projectMd(l: Locale, p: Content['projects'][number]): string {
     '',
     p.value,
     '',
-    fmt(m.proof, { big: p.proof.big, label: p.proof.label }),
+    fmt(m.proof, { big: p.proof.big, label: p.proof.label.replace(/\.$/, '') }),
     '',
     `## ${m.problem}`,
     p.problem,
@@ -67,19 +67,41 @@ export function projectMd(l: Locale, p: Content['projects'][number]): string {
 
 export function labMd(l: Locale): string {
   const c = contents[l];
-  return ['# ' + c.ui.md.lab, '', c.ui.md.labIntro, '', ...c.lab.map((e) => `- ${e.date} · ${e.title}: ${e.note}${e.href ? ` (${e.href})` : ''}`), ''].join('\n');
+  return [
+    '# ' + c.ui.md.lab,
+    '',
+    c.ui.md.labIntro,
+    '',
+    ...c.lab.map((e) => `- ${e.date} · ${e.title}: ${e.note}${e.href ? ` (${e.href})` : ''}`),
+    '',
+  ].join('\n');
 }
 export function experienceMd(l: Locale): string {
   const c = contents[l];
-  return ['# ' + c.ui.md.experience, '', ...c.experience.map((e) => `- ${e.when} · ${e.where}: ${e.note}`), ''].join('\n');
+  return ['# ' + c.ui.md.experience, '', ...c.experience.map((e) => `- ${e.when} · ${e.where}: ${e.note}`), ''].join(
+    '\n',
+  );
 }
 export function aboutMd(l: Locale): string {
   const c = contents[l];
-  return ['# ' + c.ui.md.about, '', ...c.about.flatMap((p) => [p, '']), fmt(c.ui.md.alsoWritten, { name: c.person.alsoWritten }), ''].join('\n');
+  return [
+    '# ' + c.ui.md.about,
+    '',
+    ...c.about.flatMap((p) => [p, '']),
+    fmt(c.ui.md.alsoWritten, { name: c.person.alsoWritten }),
+    '',
+  ].join('\n');
 }
 export function contactMd(l: Locale): string {
   const { person, ui } = contents[l];
-  return ['# ' + ui.md.contact, '', `- ${ui.md.email}: ${person.email}`, `- ${ui.md.github}: ${person.github}`, `- ${ui.md.linkedin}: ${person.linkedin}`, ''].join('\n');
+  return [
+    '# ' + ui.md.contact,
+    '',
+    `- ${ui.md.email}: ${person.email}`,
+    `- ${ui.md.github}: ${person.github}`,
+    `- ${ui.md.linkedin}: ${person.linkedin}`,
+    '',
+  ].join('\n');
 }
 
 /** Página inicial inteira em markdown. Serve ao /index.md e ao modo "view as agent". */
@@ -105,7 +127,7 @@ export function homeMd(l: Locale, site: URL | undefined): string {
     ...c.projects.flatMap((p) => [
       `### ${p.name} (${c.ui.status[p.status]})`,
       `- ${p.value}`,
-      `- ${fmt(m.proof, { big: p.proof.big, label: p.proof.label })}`,
+      `- ${fmt(m.proof, { big: p.proof.big, label: p.proof.label.replace(/\.$/, '') })}`,
       `- ${fmt(m.limitsLine, { text: p.limits.join(' ') })}`,
       `- ${fmt(m.detail, { url: `${base}/work/${p.slug}.md` })}`,
       ...p.links.map((k) => `- ${k.label}: ${k.href}`),
@@ -145,7 +167,9 @@ export function llmsTxt(l: Locale, site: URL | undefined): string {
     `${l === 'en' ? 'Languages' : 'Idiomas'}: [${other.ui.htmlLang}](${origin}${other.ui.homePath}/llms.txt)`,
     '',
     `## ${m.work}`,
-    ...c.projects.map((p) => `- [${p.name}](${base}/work/${p.slug}.md): ${p.value} ${m.statusLabel}: ${c.ui.status[p.status]}.`),
+    ...c.projects.map(
+      (p) => `- [${p.name}](${base}/work/${p.slug}.md): ${p.value} ${m.statusLabel}: ${c.ui.status[p.status]}.`,
+    ),
     '',
     `## ${m.lab}`,
     `- [Lab log](${base}/lab.md): ${m.labLogLink.split(': ')[1]}`,

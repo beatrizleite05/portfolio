@@ -8,7 +8,11 @@ const { notFound } = getContent('en').ui;
   <div class="page">
     <div class="wrap notfound">
       <h1>{notFound.h1}</h1>
-      <p>{notFound.before}<a href="/">{notFound.link}</a>{notFound.after}</p>
+      <p>
+        {notFound.before}
+        <a href="/">{notFound.link}</a>
+        {notFound.after}
+      </p>
     </div>
   </div>
 </Base>

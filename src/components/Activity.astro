@@ -3,7 +3,9 @@ import activity from '../data/activity.json';
 import { getContent, type Locale } from '../data';
 import { fmt } from '../data/site';
 
-interface Props { locale?: Locale }
+interface Props {
+  locale?: Locale;
+}
 const { locale = 'en' } = Astro.props;
 const { ui } = getContent(locale);
 
@@ -19,14 +21,12 @@ const g = 10;
 ---
 
 <div class="activity">
-  <svg
-    role="img"
-    aria-label={fmt(ui.activityAria, { n: activity.total })}
-    viewBox={`0 0 ${cols * g} ${7 * g}`}
-  >
-    {cells.map((n, i) => n === null ? null : (
-      <circle cx={Math.floor(i / 7) * g + g / 2} cy={(i % 7) * g + g / 2} r="3" style={`fill:${fill(level(n))}`} />
-    ))}
+  <svg role="img" aria-label={fmt(ui.activityAria, { n: activity.total })} viewBox={`0 0 ${cols * g} ${7 * g}`}>
+    {cells.map((n, i) =>
+      n === null ? null : (
+        <circle cx={Math.floor(i / 7) * g + g / 2} cy={(i % 7) * g + g / 2} r="3" style={`fill:${fill(level(n))}`} />
+      ),
+    )}
   </svg>
   <span>{fmt(ui.activityText, { n: activity.total, date: activity.generated })}</span>
 </div>

@@ -1,0 +1,55 @@
+name: Links
+
+# Checks the links in the built website once a week. Not a required check, because other websites can be down.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://beatrizleite.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        with:
+          args: --no-progress --max-retries 2 --exclude '^https://beatrizleite\.dev' --exclude '^mailto:' 'dist/**/*.html' 'dist/**/*.md' 'dist/llms.txt'
+          output: ./lychee-report.md
+          fail: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lychee-report
+          path: ./lychee-report.md
+
+  report:
+    # Only this job can write issues. It runs no third-party code.
+    needs: links
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lychee-report
+      - name: Open an issue when a link is broken
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if grep -qiE 'errors?\b *\| *[1-9]' lychee-report.md; then
+            gh issue create --title "Broken links found" --body-file lychee-report.md
+          fi

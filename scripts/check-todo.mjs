@@ -5,7 +5,9 @@ const hits = new Set();
 for (const f of files) {
   // ignora linhas de comentário (// ...) para não contar a documentação do arquivo
   const src = readFileSync(new URL(`../src/data/${f}`, import.meta.url), 'utf8')
-    .split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
+    .split('\n')
+    .filter((l) => !l.trim().startsWith('//'))
+    .join('\n');
   for (const m of src.matchAll(/\[CONFIRM[^\]]*\]/g)) hits.add(m[0]);
 }
 if (hits.size) {
