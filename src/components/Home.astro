@@ -22,7 +22,6 @@ const links = [
   { label: ui.openGithub, href: person.github },
   ...projects.flatMap((p) => p.links.slice(0, 1).map((l) => ({ label: fmt(ui.openRepo, { name: p.name }), href: l.href }))),
 ];
-const emailHtml = withTodo(person.email);
 ---
 
 <Base
@@ -146,7 +145,7 @@ const emailHtml = withTodo(person.email);
         <summary><h2>{SECTIONS[5].title}</h2><span class="sum">{SECTIONS[5].sum}</span><i class="pm"></i></summary>
         <div class="in">
           <div class="contact">
-            <span set:html={emailHtml} />
+            <a href={`mailto:${person.email}`}>{person.email}</a>
             <a href={person.github}>github.com/beatrizleite05</a>
             <a href={person.linkedin}>linkedin.com/in/beatriz-leite-80334b244</a>
           </div>

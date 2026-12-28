@@ -90,10 +90,7 @@ export function fmt(s: string, vars: Record<string, string | number>): string {
 
 // Pendências compartilhadas pelos dois idiomas. Ao resolver, troque o texto aqui.
 export const TODO = {
-  email: '[CONFIRM: contact email]',
-  team: '[CONFIRM: team size and one concrete result]',
   years: '[CONFIRM: years]',
-  degree: '[CONFIRM: degree status]',
 };
 
 export const en: Content = {
@@ -102,7 +99,7 @@ export const en: Content = {
     alsoWritten: 'Maria Beatriz Leite',
     role: 'Applied AI builder',
     github: 'https://github.com/beatrizleite05',
-    email: TODO.email,
+    email: 'hello@beatrizleite.dev',
     linkedin: 'https://www.linkedin.com/in/beatriz-leite-80334b244',
   },
 
@@ -220,7 +217,7 @@ export const en: Content = {
     {
       when: 'Oct 2024 to Oct 2026',
       where: 'Technical Lead, JuniFEUP',
-      note: `Led the technical side of web and mobile projects (React, Node, React Native) with GitLab CI/CD pipelines. ${TODO.team}`,
+      note: `Led the technical side of web and mobile projects (React, Node, React Native) in teams of 4 to 7 people, with GitLab CI/CD pipelines.`,
     },
     {
       when: 'Jun 2025 to Feb 2026',
@@ -230,7 +227,7 @@ export const en: Content = {
     {
       when: TODO.years,
       where: 'Education',
-      note: `FEUP, Informatics and Computing Engineering (LEIC). ${TODO.degree}`,
+      note: `FEUP, Informatics and Computing Engineering (LEIC). Completed.`,
     },
   ],
 

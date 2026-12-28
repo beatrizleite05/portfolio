@@ -84,7 +84,7 @@ export const pt: Content = {
     {
       when: 'out 2024 a out 2026',
       where: 'Technical Lead, JuniFEUP',
-      note: `Liderei a parte técnica de projetos web e mobile (React, Node, React Native) com pipelines de CI/CD no GitLab. ${TODO.team}`,
+      note: `Liderei a parte técnica de projetos web e mobile (React, Node, React Native) em equipes de 4 a 7 pessoas, com pipelines de CI/CD no GitLab.`,
     },
     {
       when: 'jun 2025 a fev 2026',
@@ -94,7 +94,7 @@ export const pt: Content = {
     {
       when: TODO.years,
       where: 'Formação',
-      note: `FEUP, Informatics and Computing Engineering (LEIC). ${TODO.degree}`,
+      note: `FEUP, Informatics and Computing Engineering (LEIC). Concluído.`,
     },
   ],
 
