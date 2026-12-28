@@ -1,0 +1,26 @@
+---
+import activity from '../data/activity.json';
+
+const days = activity.days as [string, number][];
+// 52 colunas de 7 dias. O primeiro dia pode não ser domingo; preenchemos o início.
+const first = new Date(days[0][0] + 'T00:00:00Z').getUTCDay();
+const cells: (number | null)[] = [...Array(first).fill(null), ...days.map((d) => d[1])];
+const cols = Math.ceil(cells.length / 7);
+const max = Math.max(1, ...days.map((d) => d[1]));
+const level = (n: number) => (n === 0 ? 0 : Math.min(4, Math.ceil((n / max) * 4)));
+const fill = (l: number) => (l === 0 ? 'var(--line)' : `color-mix(in srgb, var(--accent) ${l * 25}%, var(--line))`);
+const g = 10;
+---
+
+<div class="activity">
+  <svg
+    role="img"
+    aria-label={`${activity.total} public GitHub contributions in the last 12 months`}
+    viewBox={`0 0 ${cols * g} ${7 * g}`}
+  >
+    {cells.map((n, i) => n === null ? null : (
+      <circle cx={Math.floor(i / 7) * g + g / 2} cy={(i % 7) * g + g / 2} r="3" style={`fill:${fill(level(n))}`} />
+    ))}
+  </svg>
+  <span>{activity.total} public contributions, last 12 months. Updated {activity.generated}.</span>
+</div>

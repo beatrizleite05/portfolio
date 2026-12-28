@@ -1,0 +1,21 @@
+# Personal site
+
+Source of my personal site. Built with Astro and React islands.
+
+One file holds the content: `src/data/site.ts`. The build turns it into the HTML pages, one Markdown file per page, `llms.txt`, an RSS feed and the "view as agent" panel. People and agents read the same facts.
+
+## Commands
+
+| Command | Action |
+| --- | --- |
+| `npm install` | Install dependencies (Node 22.23 or newer) |
+| `npm run dev` | Start the dev server at `localhost:4321` |
+| `npm run build` | Build the site to `dist/` |
+| `npm run activity` | Refresh the activity strip from the GitHub API (needs `gh` login or `GITHUB_TOKEN`) |
+| `npm run check:todo` | Fail while any `[CONFIRM: ...]` placeholder remains |
+
+Set `SITE_URL` to the public address before a production build.
+
+## License
+
+All rights reserved for text and design. No license is granted yet for the code.

@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import Activity from '../components/Activity.astro';
+import DotName from '../components/DotName';
+import CommandPalette from '../components/CommandPalette';
+import AgentView from '../components/AgentView';
+import { about, experience, hero, lab, person, projects, toolbox } from '../data/site';
+import { SECTIONS, curlLine, homeMd, updated, withTodo } from '../lib/content';
+
+const site = Astro.site;
+const cmd = curlLine(site);
+const md = homeMd(site);
+const base = site?.origin ?? '';
+const links = [
+  { label: 'Open GitHub', href: person.github },
+  ...projects.flatMap((p) => p.links.filter((l) => l.label === 'Code').map((l) => ({ label: `Open ${p.name} repo`, href: l.href }))),
+];
+---
+
+<Base
+  title={`${person.name} — ${person.role}`}
+  description={`${hero.headline} ${hero.sub}`}
+>
+  <noscript>
+    <style>
+      .hero-fallback { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; overflow: visible !important; white-space: normal !important; font-size: clamp(2.4rem, 9vw, 6rem); font-weight: 500; letter-spacing: -.04em; padding: 40px 0; }
+    </style>
+  </noscript>
+
+  <div class="page">
+    <div class="wrap">
+      <nav class="nav" aria-label="Sections">
+        <strong>{person.name}</strong>
+        {SECTIONS.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+      </nav>
+
+      <h1 class="sr-only hero-fallback">{person.name}</h1>
+      <DotName client:load text={person.name} />
+
+      <div class="hl">
+        <div>
+          <h2 class="headline">{hero.headline}</h2>
+          <span class="cmd-label">For agents. Copy it.</span>
+          <div class="cmd" data-copy={cmd} role="button" tabindex="0" aria-label={`Copy command: ${cmd}`}>
+            <b>$</b><code>{cmd}</code><em>copy</em>
+          </div>
+        </div>
+        <div class="side">
+          <p>{hero.sub}</p>
+          <div class="stats">
+            {hero.stats.map((s) => <div><strong>{s.value}</strong><small>{s.label}</small></div>)}
+          </div>
+        </div>
+      </div>
+
+      <Activity />
+
+      <div class="tools-bar">
+        <small>Collapsed sections are the overview. Open what you need.</small>
+        <button data-all="open">expand all</button>
+        <button data-all="close">collapse all</button>
+      </div>
+
+      <details class="sec" id="work" open>
+        <summary><h2>Work</h2><span class="sum">{SECTIONS[0].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          {projects.map((p) => (
+            <details class="pj" open>
+              <summary>
+                <h3>{p.name}<small>{p.status} · {p.period}</small></h3>
+                <p>{p.value}</p>
+                <div class="proof"><b>{p.proof.big}</b><small>{p.proof.label}</small></div>
+                <i class="pm"></i>
+              </summary>
+              <div class="pj-body">
+                <div><h4>Problem</h4><p>{p.problem}</p></div>
+                <div><h4>Approach</h4><ul>{p.approach.map((a) => <li>{a}</li>)}</ul></div>
+                <div><h4>Result</h4><p>{p.result}</p></div>
+                <div><h4>Limits</h4><ul>{p.limits.map((l) => <li>{l}</li>)}</ul></div>
+                <div><h4>Stack</h4><p>{p.stack}</p></div>
+              </div>
+              <div class="pj-links">
+                {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+                {p.links.length === 0 && <span>repository is private</span>}
+                <a href={`/work/${p.slug}.md`}>as markdown</a>
+              </div>
+            </details>
+          ))}
+        </div>
+      </details>
+
+      <details class="sec" id="lab">
+        <summary><h2>Lab</h2><span class="sum">{SECTIONS[1].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          <ul class="lab">
+            {lab.map((l) => (
+              <li>
+                <small>{l.date}</small>
+                {l.href ? <a href={l.href}><strong>{l.title}</strong></a> : <strong>{l.title}</strong>}
+                <span set:html={withTodo(l.note)} />
+                <small>{l.tag}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec" id="experience">
+        <summary><h2>Experience</h2><span class="sum">{SECTIONS[2].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          <ul class="exp">
+            {experience.map((e) => (
+              <li><small set:html={withTodo(e.when)} /><strong>{e.where}</strong><span set:html={withTodo(e.note)} /></li>
+            ))}
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec" id="toolbox">
+        <summary><h2>Toolbox</h2><span class="sum">{SECTIONS[3].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          <div class="tools">
+            {toolbox.map((t) => <div><h4>{t.group}</h4><p>{t.items}</p></div>)}
+          </div>
+        </div>
+      </details>
+
+      <details class="sec" id="about">
+        <summary><h2>About</h2><span class="sum">{SECTIONS[4].sum}</span><i class="pm"></i></summary>
+        <div class="in about">
+          {about.map((p) => <p set:html={withTodo(p)} />)}
+        </div>
+      </details>
+
+      <details class="sec" id="contact">
+        <summary><h2>Contact</h2><span class="sum">{SECTIONS[5].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          <div class="contact">
+            <span set:html={withTodo(person.email)} />
+            <a href={person.github}>github.com/beatrizleite05</a>
+            <span set:html={withTodo(person.linkedin)} />
+          </div>
+        </div>
+      </details>
+
+      <footer class="end">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/index.md">markdown</a>
+        <a href="/rss.xml">rss</a>
+        <a href={person.github}>github</a>
+        <span class="upd">Built by {person.name}. Updated {updated}.</span>
+      </footer>
+    </div>
+  </div>
+
+  <CommandPalette
+    client:idle
+    sections={SECTIONS.map((s) => ({ id: s.id, title: s.title }))}
+    links={links}
+    rss={`${base}/rss.xml`}
+  />
+  <AgentView client:idle md={md} />
+</Base>
