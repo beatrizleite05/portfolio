@@ -26,6 +26,7 @@ const alt = getContent(locale === 'en' ? 'pt' : 'en').ui;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f6f7f5" />
+    {origin && <link rel="canonical" href={`${origin}${Astro.url.pathname}`} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="text/markdown" href={`${origin}${pre}/index.md`} />
     <link rel="alternate" type="application/rss+xml" title="Lab" href={`${origin}${pre}/rss.xml`} />
