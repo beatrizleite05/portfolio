@@ -55,6 +55,8 @@ code { font-family: var(--mono); }
 }
 .nav strong { color: var(--ink); font-weight: 500; margin-right: auto; }
 .nav a:hover { color: var(--ink); }
+.nav a.lang { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-family: var(--mono, 'JetBrains Mono Variable', monospace); font-size: 12px; color: var(--ink); }
+.nav a.lang:hover { border-color: var(--accent); }
 
 /* hero */
 .hero { position: relative; height: min(40vh, 360px); margin-top: 8px; }
@@ -191,7 +193,7 @@ footer.end .upd { margin-left: auto; }
   .tools-bar { flex-wrap: wrap; }
   .pj > summary:hover { padding-left: 0; }
   .ring { display: none; }
-  .nav a { display: none; }
+  .nav a.sec-link { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

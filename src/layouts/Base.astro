@@ -3,16 +3,23 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 
+import { getContent, type Locale } from '../data';
+import { prefix } from '../lib/content';
+
 interface Props {
   title: string;
   description: string;
+  locale?: Locale;
 }
-const { title, description } = Astro.props;
-const base = Astro.site?.origin ?? '';
+const { title, description, locale = 'en' } = Astro.props;
+const ui = getContent(locale).ui;
+const origin = Astro.site?.origin ?? '';
+const pre = prefix(locale);
+const alt = getContent(locale === 'en' ? 'pt' : 'en').ui;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={ui.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,14 +27,17 @@ const base = Astro.site?.origin ?? '';
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f6f7f5" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="text/markdown" href={`${base}/index.md`} />
-    <link rel="alternate" type="application/rss+xml" title="Lab" href={`${base}/rss.xml`} />
+    <link rel="alternate" type="text/markdown" href={`${origin}${pre}/index.md`} />
+    <link rel="alternate" type="application/rss+xml" title="Lab" href={`${origin}${pre}/rss.xml`} />
+    <link rel="alternate" hreflang={ui.htmlLang} href={`${origin}${ui.homePath}/`} />
+    <link rel="alternate" hreflang={alt.htmlLang} href={`${origin}${alt.homePath}/`} />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={ui.htmlLang.replace('-', '_')} />
   </head>
   <body>
-    <a class="skip" href="#work">Skip to content</a>
+    <a class="skip" href="#work">{ui.skip}</a>
     <div class="sun" aria-hidden="true"></div>
     <slot />
     <script>

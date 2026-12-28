@@ -1,13 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 type Cmd = { label: string; hint: string; run: () => void };
+type PaletteUI = {
+  aria: string; placeholder: string; command: string; goTo: string; section: string; open: string;
+  viewAgent: string; copyCmd: string; openRss: string; empty: string; hint: string;
+};
 type Props = {
+  ui: PaletteUI;
   sections: { id: string; title: string }[];
   links: { label: string; href: string }[];
   rss: string;
 };
 
-export default function CommandPalette({ sections, links, rss }: Props) {
+export default function CommandPalette({ sections, links, rss, ui }: Props) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
@@ -16,13 +21,13 @@ export default function CommandPalette({ sections, links, rss }: Props) {
 
   const cmds: Cmd[] = useMemo(
     () => [
-      ...sections.map((s) => ({ label: `Go to ${s.title}`, hint: 'section', run: () => dispatchEvent(new CustomEvent('goto', { detail: s.id })) })),
-      ...links.map((l) => ({ label: l.label, hint: 'open', run: () => window.open(l.href, '_blank', 'noopener') })),
-      { label: 'View as agent', hint: 'a', run: () => dispatchEvent(new Event('agent:toggle')) },
-      { label: 'Copy llms.txt command', hint: 'copy', run: () => dispatchEvent(new Event('copycmd')) },
-      { label: 'Open RSS', hint: 'open', run: () => window.open(rss, '_blank', 'noopener') },
+      ...sections.map((s) => ({ label: ui.goTo.replace('{title}', s.title), hint: ui.section, run: () => dispatchEvent(new CustomEvent('goto', { detail: s.id })) })),
+      ...links.map((l) => ({ label: l.label, hint: ui.open, run: () => window.open(l.href, '_blank', 'noopener') })),
+      { label: ui.viewAgent, hint: 'a', run: () => dispatchEvent(new Event('agent:toggle')) },
+      { label: ui.copyCmd, hint: 'copy', run: () => dispatchEvent(new Event('copycmd')) },
+      { label: ui.openRss, hint: ui.open, run: () => window.open(rss, '_blank', 'noopener') },
     ],
-    [sections, links, rss],
+    [sections, links, rss, ui],
   );
   const list = cmds.filter((c) => c.label.toLowerCase().includes(q.trim().toLowerCase()));
 
@@ -45,12 +50,12 @@ export default function CommandPalette({ sections, links, rss }: Props) {
   const run = (c?: Cmd) => { if (!c) return; close(); c.run(); };
   return (
     <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div className="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div className="palette" role="dialog" aria-modal="true" aria-label={ui.aria}>
         <input
           ref={input}
           value={q}
-          placeholder="Type a command or a page name"
-          aria-label="Command"
+          placeholder={ui.placeholder}
+          aria-label={ui.command}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.min(s + 1, list.length - 1)); }
@@ -67,9 +72,9 @@ export default function CommandPalette({ sections, links, rss }: Props) {
             ))}
           </ul>
         ) : (
-          <p className="empty">No match for “{q}”. Try: work, lab, agent.</p>
+          <p className="empty">{ui.empty.replace('{q}', q)}</p>
         )}
-        <p className="hint">Esc to close. Tip: press / anywhere on the page.</p>
+        <p className="hint">{ui.hint}</p>
       </div>
     </div>
   );

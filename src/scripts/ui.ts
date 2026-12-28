@@ -40,9 +40,10 @@ addEventListener('goto', (e) => openSection((e as CustomEvent<string>).detail));
 document.querySelectorAll<HTMLElement>('[data-copy]').forEach((el) => {
   const go = async () => {
     const em = el.querySelector('em');
-    try { await navigator.clipboard.writeText(el.dataset.copy ?? ''); if (em) em.textContent = 'copied'; }
-    catch { if (em) em.textContent = 'select and copy'; }
-    setTimeout(() => { if (em) em.textContent = 'copy'; }, 1600);
+    const label = el.dataset.copyLabel ?? 'copy';
+    try { await navigator.clipboard.writeText(el.dataset.copy ?? ''); if (em) em.textContent = el.dataset.copied ?? 'copied'; }
+    catch { if (em) em.textContent = el.dataset.copyFail ?? 'select and copy'; }
+    setTimeout(() => { if (em) em.textContent = label; }, 1600);
   };
   el.addEventListener('click', go);
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });

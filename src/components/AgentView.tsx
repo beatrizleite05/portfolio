@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function AgentView({ md }: { md: string }) {
+type AgentUI = { aria: string; intro: string; copy: string; copied: string; human: string };
+
+export default function AgentView({ md, ui }: { md: string; ui: AgentUI }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -22,13 +24,13 @@ export default function AgentView({ md }: { md: string }) {
   if (!open) return null;
   return (
     <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
-      <div className="agent" role="dialog" aria-modal="true" aria-label="View as agent">
+      <div className="agent" role="dialog" aria-modal="true" aria-label={ui.aria}>
         <header>
-          <span>This is what an agent reads. Same facts, plain markdown.</span>
+          <span>{ui.intro}</span>
           <button
             onClick={async () => { try { await navigator.clipboard.writeText(md); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch { /* ignora */ } }}
-          >{copied ? 'copied' : 'copy'}</button>
-          <button ref={btn} onClick={() => setOpen(false)}>View as human</button>
+          >{copied ? ui.copied : ui.copy}</button>
+          <button ref={btn} onClick={() => setOpen(false)}>{ui.human}</button>
         </header>
         <pre>{md}</pre>
       </div>

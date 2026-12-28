@@ -6,5 +6,5 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: process.env.SITE_URL ?? 'http://localhost:4321',
   integrations: [react()],
-  build: { format: 'file' },
+  build: { format: 'directory' },
 });

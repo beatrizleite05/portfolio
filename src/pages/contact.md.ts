@@ -2,4 +2,4 @@ import type { APIRoute } from 'astro';
 import { contactMd } from '../lib/content';
 
 export const GET: APIRoute = () =>
-  new Response(contactMd(), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+  new Response(contactMd('en'), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });

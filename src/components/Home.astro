@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import Activity from './Activity.astro';
+import DotName from './DotName';
+import CommandPalette from './CommandPalette';
+import AgentView from './AgentView';
+import { getContent, type Locale } from '../data';
+import { fmt } from '../data/site';
+import { curlLine, homeMd, prefix, sectionsOf, updated, withTodo } from '../lib/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = getContent(locale);
+const { person, hero, projects, lab, experience, toolbox, about, ui } = c;
+const site = Astro.site;
+const cmd = curlLine(site, locale);
+const md = homeMd(locale, site);
+const base = site?.origin ?? '';
+const pre = prefix(locale);
+const SECTIONS = sectionsOf(c);
+const links = [
+  { label: ui.openGithub, href: person.github },
+  ...projects.flatMap((p) => p.links.slice(0, 1).map((l) => ({ label: fmt(ui.openRepo, { name: p.name }), href: l.href }))),
+];
+const emailHtml = withTodo(person.email);
+---
+
+<Base
+  locale={locale}
+  title={`${person.name} — ${person.role}`}
+  description={`${hero.headline} ${hero.sub}`}
+>
+  <noscript>
+    <style>
+      .hero-fallback { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; overflow: visible !important; white-space: normal !important; font-size: clamp(2.4rem, 9vw, 6rem); font-weight: 500; letter-spacing: -.04em; padding: 40px 0; }
+    </style>
+  </noscript>
+
+  <div class="page">
+    <div class="wrap">
+      <nav class="nav" aria-label={ui.navLabel}>
+        <strong>{person.name}</strong>
+        {SECTIONS.map((s) => <a class="sec-link" href={`#${s.id}`}>{s.title}</a>)}
+        <a class="lang" href={ui.switchTo.href} hreflang={ui.switchTo.lang} lang={ui.switchTo.lang} aria-label={ui.switchTo.label} title={ui.switchTo.label}>{ui.switchTo.short}</a>
+      </nav>
+
+      <h1 class="sr-only hero-fallback">{person.name}</h1>
+      <DotName client:load text={person.name} />
+
+      <div class="hl">
+        <div>
+          <h2 class="headline">{hero.headline}</h2>
+          <span class="cmd-label">{ui.agentsLabel}</span>
+          <div class="cmd" data-copy={cmd} role="button" tabindex="0" aria-label={fmt(ui.copyAria, { cmd })} data-copied={ui.copied} data-copy-label={ui.copy} data-copy-fail={ui.copyFail}>
+            <b>$</b><code>{cmd}</code><em>{ui.copy}</em>
+          </div>
+        </div>
+        <div class="side">
+          <p>{hero.sub}</p>
+          <div class="stats">
+            {hero.stats.map((s) => <div><strong>{s.value}</strong><small>{s.label}</small></div>)}
+          </div>
+        </div>
+      </div>
+
+      <Activity locale={locale} />
+
+      <div class="tools-bar">
+        <small>{ui.toolsHint}</small>
+        <button data-all="open">{ui.expandAll}</button>
+        <button data-all="close">{ui.collapseAll}</button>
+      </div>
+
+      <details class="sec" id="work" open>
+        <summary><h2>{SECTIONS[0].title}</h2><span class="sum">{SECTIONS[0].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          {projects.map((p) => (
+            <details class="pj" open>
+              <summary>
+                <h3>{p.name}<small>{ui.status[p.status]} · {p.period}</small></h3>
+                <p>{p.value}</p>
+                <div class="proof"><b>{p.proof.big}</b><small>{p.proof.label}</small></div>
+                <i class="pm"></i>
+              </summary>
+              <div class="pj-body">
+                <div><h4>{ui.problem}</h4><p>{p.problem}</p></div>
+                <div><h4>{ui.approach}</h4><ul>{p.approach.map((a) => <li>{a}</li>)}</ul></div>
+                <div><h4>{ui.result}</h4><p>{p.result}</p></div>
+                <div><h4>{ui.limits}</h4><ul>{p.limits.map((l) => <li>{l}</li>)}</ul></div>
+                <div><h4>{ui.stack}</h4><p>{p.stack}</p></div>
+              </div>
+              <div class="pj-links">
+                {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+                {p.links.length === 0 && <span>{ui.privateRepo}</span>}
+                <a href={`${pre}/work/${p.slug}.md`}>{ui.asMarkdown}</a>
+              </div>
+            </details>
+          ))}
+        </div>
+      </details>
+
+      <details class="sec" id="lab">
+        <summary><h2>{SECTIONS[1].title}</h2><span class="sum">{SECTIONS[1].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          <ul class="lab">
+            {lab.map((l) => (
+              <li>
+                <small>{l.date}</small>
+                {l.href ? <a href={l.href}><strong>{l.title}</strong></a> : <strong>{l.title}</strong>}
+                <span set:html={withTodo(l.note)} />
+                <small>{l.tag}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec" id="experience">
+        <summary><h2>{SECTIONS[2].title}</h2><span class="sum">{SECTIONS[2].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          <ul class="exp">
+            {experience.map((e) => (
+              <li><small set:html={withTodo(e.when)} /><strong>{e.where}</strong><span set:html={withTodo(e.note)} /></li>
+            ))}
+          </ul>
+        </div>
+      </details>
+
+      <details class="sec" id="toolbox">
+        <summary><h2>{SECTIONS[3].title}</h2><span class="sum">{SECTIONS[3].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          <div class="tools">
+            {toolbox.map((t) => <div><h4>{t.group}</h4><p>{t.items}</p></div>)}
+          </div>
+        </div>
+      </details>
+
+      <details class="sec" id="about">
+        <summary><h2>{SECTIONS[4].title}</h2><span class="sum">{SECTIONS[4].sum}</span><i class="pm"></i></summary>
+        <div class="in about">
+          {about.map((p) => <p set:html={withTodo(p)} />)}
+        </div>
+      </details>
+
+      <details class="sec" id="contact">
+        <summary><h2>{SECTIONS[5].title}</h2><span class="sum">{SECTIONS[5].sum}</span><i class="pm"></i></summary>
+        <div class="in">
+          <div class="contact">
+            <span set:html={emailHtml} />
+            <a href={person.github}>github.com/beatrizleite05</a>
+            <a href={person.linkedin}>linkedin.com/in/beatriz-leite-80334b244</a>
+          </div>
+        </div>
+      </details>
+
+      <footer class="end">
+        <a href={`${pre}/llms.txt`}>llms.txt</a>
+        <a href={`${pre}/index.md`}>{ui.footerMarkdown}</a>
+        <a href={`${pre}/rss.xml`}>rss</a>
+        <a href={person.github}>github</a>
+        <span class="upd">{fmt(ui.footerBuilt, { name: person.name, date: updated })}</span>
+      </footer>
+    </div>
+  </div>
+
+  <CommandPalette
+    client:idle
+    sections={SECTIONS.map((s) => ({ id: s.id, title: s.title }))}
+    links={links}
+    rss={`${base}${pre}/rss.xml`}
+    ui={ui.palette}
+  />
+  <AgentView client:idle md={md} ui={ui.agent} />
+</Base>

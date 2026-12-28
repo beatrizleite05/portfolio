@@ -1,6 +1,6 @@
-# Personal site
+# Personal website
 
-Source of my personal site. Built with Astro and React islands.
+Source of my personal website. Built with Astro and React islands.
 
 One file holds the content: `src/data/site.ts`. The build turns it into the HTML pages, one Markdown file per page, `llms.txt`, an RSS feed and the "view as agent" panel. People and agents read the same facts.
 
