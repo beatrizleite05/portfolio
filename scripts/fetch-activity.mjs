@@ -21,7 +21,10 @@ async function run() {
 
 const json = await run();
 const cal = json.data.viewer.contributionsCollection.contributionCalendar;
-const days = cal.weeks.flatMap((w) => w.contributionDays).map((d) => [d.date, d.contributionCount]).slice(-364);
+const days = cal.weeks
+  .flatMap((w) => w.contributionDays)
+  .map((d) => [d.date, d.contributionCount])
+  .slice(-364);
 const out = { generated: new Date().toISOString().slice(0, 10), total: days.reduce((s, d) => s + d[1], 0), days };
 writeFileSync(new URL('../src/data/activity.json', import.meta.url), JSON.stringify(out));
 console.log(`activity.json: ${days.length} days, ${out.total} contributions`);

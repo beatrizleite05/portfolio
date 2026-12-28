@@ -38,7 +38,9 @@ const alt = getContent(locale === 'en' ? 'pt' : 'en').ui;
     <meta property="og:locale" content={ui.htmlLang.replace('-', '_')} />
   </head>
   <body>
-    <a class="skip" href="#work">{ui.skip}</a>
+    <a class="skip" href="#work">
+      {ui.skip}
+    </a>
     <div class="sun" aria-hidden="true"></div>
     <slot />
     <script>

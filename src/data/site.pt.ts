@@ -1,6 +1,6 @@
 // Versão em português (pt-br). Termos técnicos ficam em inglês. Use "website", não "site".
 // Fatos, links e números vêm de site.ts. Aqui só mudam os textos.
-import { en, TODO, type Content } from './site';
+import { en, type Content } from './site';
 
 const proj = (slug: string) => en.projects.find((p) => p.slug === slug)!;
 
@@ -68,9 +68,15 @@ export const pt: Content = {
 
   lab: [
     { ...en.lab[0], note: 'Phase 0 concluída. Próximo: primeiro teste com voz real.', tag: 'privado' },
-    { ...en.lab[1], note: 'Removi três módulos core mortos. Um query parser, uma única fonte de verdade para media types.' },
+    {
+      ...en.lab[1],
+      note: 'Removi três módulos core mortos. Um query parser, uma única fonte de verdade para media types.',
+    },
     { ...en.lab[2], note: 'Primeira eval registrada. Recall@10 0,714, MRR 0,662, 56 queries.' },
-    { ...en.lab[3], note: 'Design de agente para encontrar leads. Plano de arquitetura e esqueleto de backend em FastAPI.' },
+    {
+      ...en.lab[3],
+      note: 'Design de agente para encontrar leads. Plano de arquitetura e esqueleto de backend em FastAPI.',
+    },
     { ...en.lab[4], note: 'Previsão de tendências de tópicos com dados de creators. Notebooks. Só MVP.' },
     { ...en.lab[5], note: 'Website de agência de marketing, Next.js 15. No ar.' },
   ],

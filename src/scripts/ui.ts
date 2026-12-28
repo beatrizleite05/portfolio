@@ -4,8 +4,15 @@ function openSection(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   if (el instanceof HTMLDetailsElement) el.open = true;
-  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  try { history.replaceState(null, '', '#' + id); } catch { /* ignora */ }
+  el.scrollIntoView({
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start',
+  });
+  try {
+    history.replaceState(null, '', '#' + id);
+  } catch {
+    /* ignora */
+  }
 }
 
 // nav sticky ganha fundo ao rolar
@@ -26,7 +33,10 @@ document.addEventListener('click', (e) => {
   const id = a?.getAttribute('href')?.slice(1);
   if (!a || !id) return;
   const t = document.getElementById(id);
-  if (t instanceof HTMLDetailsElement) { e.preventDefault(); openSection(id); }
+  if (t instanceof HTMLDetailsElement) {
+    e.preventDefault();
+    openSection(id);
+  }
 });
 if (location.hash) {
   const t = document.getElementById(location.hash.slice(1));
@@ -41,11 +51,22 @@ document.querySelectorAll<HTMLElement>('[data-copy]').forEach((el) => {
   const go = async () => {
     const em = el.querySelector('em');
     const label = el.dataset.copyLabel ?? 'copy';
-    try { await navigator.clipboard.writeText(el.dataset.copy ?? ''); if (em) em.textContent = el.dataset.copied ?? 'copied'; }
-    catch { if (em) em.textContent = el.dataset.copyFail ?? 'select and copy'; }
-    setTimeout(() => { if (em) em.textContent = label; }, 1600);
+    try {
+      await navigator.clipboard.writeText(el.dataset.copy ?? '');
+      if (em) em.textContent = el.dataset.copied ?? 'copied';
+    } catch {
+      if (em) em.textContent = el.dataset.copyFail ?? 'select and copy';
+    }
+    setTimeout(() => {
+      if (em) em.textContent = label;
+    }, 1600);
   };
   el.addEventListener('click', go);
-  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      go();
+    }
+  });
 });
 addEventListener('copycmd', () => document.querySelector<HTMLElement>('[data-copy]')?.click());

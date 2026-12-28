@@ -56,18 +56,60 @@ export type UI = {
   openRepo: string;
   notFound: { title: string; h1: string; before: string; link: string; after: string };
   palette: {
-    aria: string; placeholder: string; command: string; goTo: string; section: string; open: string;
-    viewAgent: string; copyCmd: string; openRss: string; empty: string; hint: string;
+    aria: string;
+    placeholder: string;
+    command: string;
+    goTo: string;
+    section: string;
+    open: string;
+    viewAgent: string;
+    copyCmd: string;
+    openRss: string;
+    empty: string;
+    hint: string;
   };
   agent: { aria: string; intro: string; copy: string; copied: string; human: string };
   md: {
-    updated: string; now: string; facts: string; work: string; lab: string; toolbox: string; about: string;
-    contact: string; experience: string; problem: string; approach: string; result: string; limits: string;
-    statusPeriod: string; proof: string; stackLine: string; noLinks: string; detail: string; limitsLine: string;
-    activityFact: string; labIntro: string; email: string; github: string; linkedin: string; alsoWritten: string;
-    llmsSummary: string; llmsMeta: string; employer: string; labLogLink: string; aboutLink: string;
-    experienceLink: string; contactLink: string; fullPage: string; source: string; sourceLink: string;
-    optional: string; rssLink: string; rssTitle: string; rssDesc: string; statusLabel: string;
+    updated: string;
+    now: string;
+    facts: string;
+    work: string;
+    lab: string;
+    toolbox: string;
+    about: string;
+    contact: string;
+    experience: string;
+    problem: string;
+    approach: string;
+    result: string;
+    limits: string;
+    statusPeriod: string;
+    proof: string;
+    stackLine: string;
+    noLinks: string;
+    detail: string;
+    limitsLine: string;
+    activityFact: string;
+    labIntro: string;
+    email: string;
+    github: string;
+    linkedin: string;
+    alsoWritten: string;
+    llmsSummary: string;
+    llmsMeta: string;
+    employer: string;
+    labLogLink: string;
+    aboutLink: string;
+    experienceLink: string;
+    contactLink: string;
+    fullPage: string;
+    source: string;
+    sourceLink: string;
+    optional: string;
+    rssLink: string;
+    rssTitle: string;
+    rssDesc: string;
+    statusLabel: string;
   };
 };
 
@@ -87,10 +129,6 @@ export type Content = {
 export function fmt(s: string, vars: Record<string, string | number>): string {
   return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
 }
-
-// Pendências compartilhadas pelos dois idiomas. Ao resolver, troque o texto aqui.
-export const TODO = {
-};
 
 export const en: Content = {
   person: {
@@ -139,7 +177,10 @@ export const en: Content = {
       stack: 'Tauri, Rust, React, TypeScript, SQLite (FTS5, sqlite-vec), Ollama',
       links: [
         { label: 'Code', href: 'https://github.com/beatrizleite05/WhatTheFile' },
-        { label: 'Decision log', href: 'https://github.com/beatrizleite05/WhatTheFile/blob/main/docs/technical-decisions.md' },
+        {
+          label: 'Decision log',
+          href: 'https://github.com/beatrizleite05/WhatTheFile/blob/main/docs/technical-decisions.md',
+        },
       ],
     },
     {
@@ -155,7 +196,8 @@ export const en: Content = {
         'Claude Code writes the creative stages. I review the brief and the script.',
         'Remotion renders from a JSON storyboard that only uses elements from a fixed catalog.',
       ],
-      result: 'No result yet. Phase 0 works end to end with a test voice. Real voice and the first real paper come next.',
+      result:
+        'No result yet. Phase 0 works end to end with a test voice. Real voice and the first real paper come next.',
       limits: [
         'One example episode, written by hand.',
         'Real voice is not tested yet.',
