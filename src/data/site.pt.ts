@@ -92,7 +92,7 @@ export const pt: Content = {
       note: 'Estágio em Operations na Augusta Labs (jan a fev 2026). Growth na SpotGov (out a dez 2025). AI data trainee na Upgraide (jun a ago 2025).',
     },
     {
-      when: TODO.years,
+      when: '2023 a 2026',
       where: 'Formação',
       note: `FEUP, Informatics and Computing Engineering (LEIC). Concluído.`,
     },

@@ -90,7 +90,6 @@ export function fmt(s: string, vars: Record<string, string | number>): string {
 
 // Pendências compartilhadas pelos dois idiomas. Ao resolver, troque o texto aqui.
 export const TODO = {
-  years: '[CONFIRM: years]',
 };
 
 export const en: Content = {
@@ -225,7 +224,7 @@ export const en: Content = {
       note: 'Operations intern at Augusta Labs (Jan to Feb 2026). Growth at SpotGov (Oct to Dec 2025). AI data trainee at Upgraide (Jun to Aug 2025).',
     },
     {
-      when: TODO.years,
+      when: '2023 to 2026',
       where: 'Education',
       note: `FEUP, Informatics and Computing Engineering (LEIC). Completed.`,
     },
