@@ -103,8 +103,8 @@ export const en: Content = {
   },
 
   hero: {
-    headline: 'I build applied AI, and I show the work.',
-    sub: 'Now: a pipeline that turns AI papers into short videos. Before: a local search app for your files.',
+    headline: 'I build with AI and write down what works and what does not.',
+    sub: 'Right now I am building a pipeline that turns AI papers into short videos. Before that, a search app that finds your files by what is inside them.',
     // Números verificados em 2026-12-26 (GitHub). Atualize junto com o conteúdo.
     stats: [
       { value: '123', label: 'commits in WhatTheFile' },
@@ -239,8 +239,8 @@ export const en: Content = {
   ],
 
   about: [
-    'I am Beatriz Leite. I build applied AI. I like products where the model does one clear job and the rest is careful engineering.',
-    'My recent projects: a local search app that finds files by meaning, and a pipeline that turns AI papers into short videos. I keep decision logs, test sets and the open problems next to the code.',
+    'Hi, I am Beatriz. I build software with AI, and I try to measure whether it works before I say it does.',
+    'Lately that means two projects. One is a search app that finds your files by what is inside them, and it runs entirely on your computer. The other turns AI papers into short explainer videos. Both keep decision logs, test sets and a list of open problems in the repository.',
     'By day I work at Deloitte, in financial services, on reusable data and AI agents.',
   ],
 

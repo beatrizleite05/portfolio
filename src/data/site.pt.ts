@@ -8,8 +8,8 @@ export const pt: Content = {
   person: { ...en.person },
 
   hero: {
-    headline: 'Construo applied AI e mostro o trabalho.',
-    sub: 'Agora: um pipeline que transforma papers de AI em vídeos curtos. Antes: um app local para buscar nos seus arquivos.',
+    headline: 'Construo com AI e anoto o que funciona e o que não funciona.',
+    sub: 'Agora estou construindo um pipeline que transforma papers de AI em vídeos curtos. Antes, um app de busca que acha seus arquivos pelo que está dentro deles.',
     stats: [
       { value: '123', label: 'commits no WhatTheFile' },
       { value: '56', label: 'queries de eval registradas' },
@@ -107,8 +107,8 @@ export const pt: Content = {
   ],
 
   about: [
-    'Sou a Beatriz Leite. Construo applied AI. Gosto de produtos em que o modelo faz um trabalho claro e o resto é engenharia cuidadosa.',
-    'Meus projetos recentes: um app local que encontra arquivos pelo significado e um pipeline que transforma papers de AI em vídeos curtos. Mantenho decision logs, test sets e os problemas em aberto junto do código.',
+    'Oi, eu sou a Beatriz. Construo software com AI e tento medir se funciona antes de dizer que funciona.',
+    'Nos últimos meses, foram dois projetos. Um é um app de busca que acha seus arquivos pelo que está dentro deles e roda inteiro no seu computador. O outro transforma papers de AI em vídeos curtos de explicação. Os dois têm decision logs, test sets e uma lista de problemas em aberto no repositório.',
     'No dia a dia, trabalho na Deloitte, em serviços financeiros, com dados reutilizáveis e AI agents.',
   ],
 
