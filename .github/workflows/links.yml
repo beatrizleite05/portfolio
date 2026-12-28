@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   links:
@@ -25,15 +24,32 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Check links
-        id: lychee
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: --no-progress --max-retries 2 --exclude '^https://beatrizleite\.dev' --exclude '^mailto:' 'dist/**/*.html' 'dist/**/*.md' 'dist/llms.txt'
+          output: ./lychee-report.md
           fail: false
-      - name: Open an issue when a link is broken
-        if: steps.lychee.outputs.exit_code != 0
-        uses: peter-evans/create-issue-from-file@v5
+      - uses: actions/upload-artifact@v4
         with:
-          title: Broken links found
-          content-filepath: ./lychee/out.md
-          labels: links
+          name: lychee-report
+          path: ./lychee-report.md
+
+  report:
+    # Only this job can write issues. It runs no third-party code.
+    needs: links
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lychee-report
+      - name: Open an issue when a link is broken
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if grep -qiE 'errors?\b *\| *[1-9]' lychee-report.md; then
+            gh issue create --title "Broken links found" --body-file lychee-report.md
+          fi
