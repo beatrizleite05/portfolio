@@ -14,7 +14,7 @@ One file holds the content: `src/data/site.ts`. The build turns it into the HTML
 | `npm run activity` | Refresh the activity strip from the GitHub API (needs `gh` login or `GITHUB_TOKEN`) |
 | `npm run check:todo` | Fail while any `[CONFIRM: ...]` placeholder remains |
 
-Set `SITE_URL` to the public address before a production build.
+Set `SITE_URL` (or `WEBSITE_URL`) to the public address before a production build.
 
 ## License
 
